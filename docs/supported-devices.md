@@ -14,20 +14,22 @@ SofaSlate 1.0.0 has been tested on exactly one television. This page records wha
 | Exact build | `TIZEN-TRUNK2026-RoseL-OSU-2025-HOTFIX-RELEASE_20260917.6`, release, 17 September 2026 |
 | App package | `YxxkPd0OCG` |
 | Application | `YxxkPd0OCG.CleanFrame` |
-| App version | 1.1.4 installed on the TV; 1.2.0 source and browser checks only |
+| App version | 1.2.1 |
 | Verification date | 7 December 2026 |
 
 ### Verified on this TV
 
 - Signed in-place installation over the existing identity, followed by launch from the app list, SDB and the TV UI.
+- A clean uninstall and reinstall, where the first-run wizard opened on an empty data directory and was completed on the TV.
 - Full Home interface at first paint, in the Dock layout, on a 1920 × 1080 surface.
-- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines. The 1.2.x source adds ten more photographs in seven themes; those are browser-checked only.
+- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines. 1.2.x adds ten more photographs in seven themes; the wizard previewed them on the panel, and their materials still need a per-photo review.
 - Six Home apps: Netflix, Prime Video, WOW, Disney+, YouTube and Spotify.
 - Video input picker and Samsung Sound Output menu.
-- Idle standby: controls and captions hide; one remote press wakes them. The installed 1.1.4 build waits five minutes; 1.2.0 makes the delay a stored choice.
+- Idle standby: controls and captions hide; one remote press wakes them. 1.2.x makes the delay a stored choice.
 - Preferences and Home order survive relaunch and reboot.
 - Physical Home button opens SofaSlate.
 - Standby wake opens SofaSlate directly, with no Samsung Home; a brief black transition is visible.
+- After a clean reinstall the platform resets the Home assignment; re-apply it as the rooting guide describes.
 - Cold boot goes to SofaSlate directly after the Samsung boot animation, with no Samsung Home; roughly 10-30 seconds after power-on.
 - No splash screen: the Home UI is the first SofaSlate paint.
 

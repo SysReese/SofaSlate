@@ -13,18 +13,20 @@ SofaSlate 1.0.0 has been exercised on exactly one television. This file states w
 | Exact build | `TIZEN-TRUNK2026-RoseL-OSU-2025-HOTFIX-RELEASE_20260917.6`, release, 17 September 2026 |
 | Package | `YxxkPd0OCG` |
 | Application | `YxxkPd0OCG.CleanFrame` |
-| Verified app version | 1.1.4 installed on the TV. 1.2.1 is being checked on the TV. |
+| Verified app version | 1.2.1 |
 
 ## What was observed
 
-- A signed 1.1.4 widget installed in place and showed the full Home interface with no splash.
+- Signed 1.1.4, 1.2.0 and 1.2.1 widgets installed in place and showed the full Home interface with no splash.
+- 1.2.1 was uninstalled and installed again on an empty data directory; the first-run wizard opened instead of a default Home, was walked through on the TV, and the same flow was opened again from Settings.
 - The owner confirmed the six Home apps (including Spotify), Snowfall in pines, the live wallpaper library, the video input picker, the Sound Output menu and five-minute standby with one-press wake.
 - The physical Home button opens SofaSlate.
 - On a full boot, the TV shows the Samsung boot animation and then opens SofaSlate directly, with no Samsung Home, roughly 10-30 seconds after power-on.
 - Standby wake opens SofaSlate directly, with no Samsung Home and no splash; a brief black transition is visible.
 - Preferences and Home order survive relaunch and reboot.
+- After the clean reinstall the Home and startup assignment had to be re-applied; once restored, cold boot and standby wake both went straight into SofaSlate.
 
-Not yet observed on the TV: the ten new photographs per theme, the stored standby delay and the Theme groups. The wizard itself has been run on the TV. Those are covered by the browser suite and the asset checks in this repository, which run in Chromium and do not certify the TV's packaged web runtime.
+Not yet observed per photo on the TV: the `Soft`, `Clear tint` and `Frost` materials for each new theme photograph, and the stored standby delay beyond the default. The wizard previewed the chosen theme on the panel, and the browser suite covers the rest, but Chromium does not certify the TV's packaged web runtime.
 
 ## How the boot/Home result was obtained
 
