@@ -319,6 +319,8 @@ Then restart with the power button.
 
 **Do not uninstall the launcher while it is the Home target.** This Q8F does not have the `libroot-app-parser.so` uninstall hook that some other models use to fall back to the stock home app. Restore Samsung Home first.
 
+If the launcher is uninstalled anyway, the platform quietly resets the Home assignment. Observed on 7 December 2026: after `vd_appuninstall`, `db/appfw/home_appid`, `db/appfw/startup_appid` and `db/appfw/booting_appid_backup` all read `com.samsung.tv.csfs` again, and the `operation/main` default did too. `memory/appfw/is_root_app_init_mode_fg` kept its value. Installing the app again does **not** restore any of them, so re-run step 4a and 4b after every reinstall. Until you do, the TV boots into Samsung Home and the launcher only appears afterwards, because the boot hook is the only thing still raising it.
+
 ## Step 8 - after a firmware update
 
 A firmware update can reset the Home operation, the startup values or the boot hook, and may remove the debug-menu path entirely. Re-check the values after every update. Do not assume the setup survived.
