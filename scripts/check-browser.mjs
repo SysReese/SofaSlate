@@ -1429,6 +1429,19 @@ try {
     await nav('back', 'back', 'back', 'back');
     s = await state();
     check('Leaving the wizard restores the saved setup', s.view === 'settings' && s.committed.layout === 'list' && s.writes === writes);
+
+    await closePage();
+    await page({ seed: undefined });
+    check('A fresh install is not signed off before finishing', (await state()).onboarded === false);
+    await act('setup.next');
+    await current.reload(); await ready();
+    s = await state();
+    check('An interrupted setup opens again on the next launch', s.view === 'setup' && s.setup.first === true, { view: s.view, onboarded: s.onboarded });
+
+    await closePage();
+    await page();
+    s = await state();
+    check('An existing install counts as already set up', s.view === 'home' && s.onboarded === true);
   });
 
   section = 'Run integrity';

@@ -365,7 +365,8 @@
       mediaShortcuts: TV8_MEDIA.filter(function (id) { return Array.isArray(s.mediaShortcuts) && s.mediaShortcuts.indexOf(id) >= 0; }),
       mode: pick(s.mode, MODES.map(function (m) { return m.id; }), 'fixed'),
       standby: pick(s.standby, ['off', '5', '10', '20', '30'], '5'),
-      clockFormat: s.clockFormat === '12' ? '12' : '24', weatherLocation: FrameWeather.location(s.weatherLocation) || FrameWeather.location(FrameWeather.initial)
+      clockFormat: s.clockFormat === '12' ? '12' : '24', weatherLocation: FrameWeather.location(s.weatherLocation) || FrameWeather.location(FrameWeather.initial),
+      onboarded: saved ? s.onboarded !== false : false
     };
   }
   function serialise(c) {
@@ -390,7 +391,7 @@
   }
   function clearSession() { S.undo = []; S.removedAt = {}; S.note = null; S.err = null; }
   function begin() { S.note = null; }
-  function next(home, recent) { var c = lookOf(S.c); c.home = home; c.recent = recent; c.lastApp = S.c.lastApp; c.mode = S.c.mode; c.standby = S.c.standby; c.clockFormat = S.c.clockFormat; c.weatherLocation = S.c.weatherLocation; c.mediaShortcuts = S.c.mediaShortcuts.slice(); return c; }
+  function next(home, recent) { var c = lookOf(S.c); c.home = home; c.recent = recent; c.lastApp = S.c.lastApp; c.mode = S.c.mode; c.standby = S.c.standby; c.onboarded = S.c.onboarded; c.clockFormat = S.c.clockFormat; c.weatherLocation = S.c.weatherLocation; c.mediaShortcuts = S.c.mediaShortcuts.slice(); return c; }
   function snap() { return { home: S.c.home.slice(), recent: S.c.recent.slice() }; }
   function pushRecent(list, id) { return [id].concat(without(list, id)).slice(0, 5); }
   function write(c, label) {
@@ -1283,7 +1284,8 @@
     if (rows.length) t.f.action = (applied || rows[0])[0].action;
   }
   function setupFinish(t) {
-    if (!write(S.c, 'Setup')) return;
+    S.c.onboarded = true;
+    if (!write(S.c, 'Setup')) { S.c.onboarded = false; return; }
     t.finished = true;
     pop();
     S.note = 'Setup saved.';
@@ -2451,6 +2453,7 @@
     out.wallpaperPicker = t.id === 'wallpaper' ? { candidate: WALLS[t.i].id, applied: S.c.wall, shown: S.wallShown, pending: t.previewDue || S.wallPending,
       queuedApplying: !!t.applyPending, applyPending: t.applyPending, failed: t.failedId, zone: t.f.zone, top: t.top, visible: WALL_VISIBLE, backdrop: IMG.bg.src } : null;
     out.setup = t.id === 'setup' ? { step: t.step, name: SETUP_STEPS[t.step], first: !!t.first, theme: t.theme || null, options: setupRows(t).map(function (row) { return row[0].action; }) } : null;
+    out.onboarded = !!S.c.onboarded;
     out.undo = S.undo.map(function (u) { return u.label; }); out.storageOk = storageOk;
     return JSON.parse(JSON.stringify(out));
   };
@@ -2487,9 +2490,8 @@
   }
   FrameLive.onStatus = function () { if (fontsReady) render(); };
   cueL.innerHTML = icon('left'); cueR.innerHTML = icon('right');
-  var hadSaved = !!load();
   initialise();
-  if (!hadSaved) openSetup(true);
+  if (!S.c.onboarded) openSetup(true);
   setLook({}, { transient: true, startup: true });
   norm(); render(); fit(); focusStage(); updateClock(); syncRotation();
   requestAnimationFrame(function () { requestAnimationFrame(bootDone); });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 - 7 December 2026
+
+- The wizard records completion. If a first run is interrupted, the next launch
+  opens the wizard again instead of dropping the user on a default Home.
+- Existing installs count as already set up, so an update never reopens it.
+
 ## 1.2.0 - 7 December 2026
 
 Setup wizard and themes. Source and browser checks only; this build has not been

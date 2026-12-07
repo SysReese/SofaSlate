@@ -1,6 +1,6 @@
 {
   "name": "sofaslate",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "SofaSlate: a quiet, self-owned home screen for Samsung Tizen TVs, forked from CleanFrame.",
   "scripts": {

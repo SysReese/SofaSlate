@@ -13,7 +13,7 @@ SofaSlate replaces the stock Smart Hub landing experience with one calm screen: 
 > Samsung 75-inch Q8F, model `GQ75Q8FAAUXZG`, Tizen 10.0, software `T-RSLFDEUC-0100-2103.1`, ARMv7.
 > No other model, panel size, region, firmware branch or Tizen release has been tested. Treat everything else as untested, not as supported.
 >
-> The source here is **1.2.0**. It passed the browser checks but has not been installed on the reference TV yet; the last installed build is 1.1.4.
+> The source here is **1.2.1**. It passed the browser checks; the wizard has been run on the reference TV, and the rest of the release is being checked there now.
 
 SofaSlate is a fork of [CleanFrame](https://github.com/nthnclrk/CleanFrame). The installed app deliberately keeps the CleanFrame name and identity (`YxxkPd0OCG.CleanFrame`) so in-place updates continue to work. SofaSlate is the project and repository name.
 
@@ -35,7 +35,7 @@ Everything runs locally. The only network use is the optional weather/geocoding 
 
 | Device | Status | Details |
 | --- | --- | --- |
-| Samsung Q8F 75-inch `GQ75Q8FAAUXZG` | ✅ **Verified** | Tizen 10.0, `T-RSLFDEUC-0100-2103.1`, ARMv7. App 1.1.4 installed and confirmed: cold boot straight into SofaSlate after the Samsung boot animation, direct standby wake, Home button, full UI, six dock apps, live loops, inputs and sound. 1.2.0 passes the browser suite and is not installed yet. |
+| Samsung Q8F 75-inch `GQ75Q8FAAUXZG` | ✅ **Verified** | Tizen 10.0, `T-RSLFDEUC-0100-2103.1`, ARMv7. App 1.1.4 installed and confirmed: cold boot straight into SofaSlate after the Samsung boot animation, direct standby wake, Home button, full UI, six dock apps, live loops, inputs and sound. 1.2.1 is undergoing the same check on the TV. |
 | Other Q8F sizes / regions | ⚠️ Untested | The app may run, but boot/Home integration is TV- and firmware-specific. No claim. |
 | Samsung The Frame LS03D (upstream reference) | ⚠️ Untested by this fork | The upstream CleanFrame project was verified on this model on Tizen 9. This fork's 1.0 assets and startup behavior have not been tested there. |
 | Other Samsung Tizen TVs | ❌ Not supported | A Tizen web app may install, but Home/boot behavior, app IDs and remote behavior are unverified. |

@@ -13,7 +13,7 @@ SofaSlate 1.0.0 has been exercised on exactly one television. This file states w
 | Exact build | `TIZEN-TRUNK2026-RoseL-OSU-2025-HOTFIX-RELEASE_20260917.6`, release, 17 September 2026 |
 | Package | `YxxkPd0OCG` |
 | Application | `YxxkPd0OCG.CleanFrame` |
-| Verified app version | 1.1.4 installed on the TV. 1.2.0 is checked in the browser suite only. |
+| Verified app version | 1.1.4 installed on the TV. 1.2.1 is being checked on the TV. |
 
 ## What was observed
 
@@ -24,7 +24,7 @@ SofaSlate 1.0.0 has been exercised on exactly one television. This file states w
 - Standby wake opens SofaSlate directly, with no Samsung Home and no splash; a brief black transition is visible.
 - Preferences and Home order survive relaunch and reboot.
 
-Not yet observed on the TV: the 1.2.0 setup wizard, the ten new photographs, the stored standby delay and the Theme groups. Those are covered by the browser suite and the asset checks in this repository, which run in Chromium and do not certify the TV's packaged web runtime.
+Not yet observed on the TV: the ten new photographs per theme, the stored standby delay and the Theme groups. The wizard itself has been run on the TV. Those are covered by the browser suite and the asset checks in this repository, which run in Chromium and do not certify the TV's packaged web runtime.
 
 ## How the boot/Home result was obtained
 

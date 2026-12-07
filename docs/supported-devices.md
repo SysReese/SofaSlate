@@ -21,7 +21,7 @@ SofaSlate 1.0.0 has been tested on exactly one television. This page records wha
 
 - Signed in-place installation over the existing identity, followed by launch from the app list, SDB and the TV UI.
 - Full Home interface at first paint, in the Dock layout, on a 1920 × 1080 surface.
-- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines. The 1.2.0 source adds ten more photographs in seven themes; those are browser-checked only.
+- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines. The 1.2.x source adds ten more photographs in seven themes; those are browser-checked only.
 - Six Home apps: Netflix, Prime Video, WOW, Disney+, YouTube and Spotify.
 - Video input picker and Samsung Sound Output menu.
 - Idle standby: controls and captions hide; one remote press wakes them. The installed 1.1.4 build waits five minutes; 1.2.0 makes the delay a stored choice.
