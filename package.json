@@ -1,0 +1,22 @@
+{
+  "name": "sofaslate",
+  "version": "1.1.4",
+  "private": true,
+  "description": "SofaSlate: a quiet, self-owned home screen for Samsung Tizen TVs, forked from CleanFrame.",
+  "scripts": {
+    "dev": "node scripts/run-python.mjs scripts/preview.py",
+    "check": "node --check app/main.js && node --check app/device.js && node --check app/weather.js && node --check app/live.js && node scripts/run-python.mjs scripts/check.py",
+    "package": "node scripts/run-python.mjs scripts/package.py",
+    "tv:info": "node scripts/run-python.mjs scripts/tv.py info",
+    "tv:install": "node scripts/run-python.mjs scripts/tv.py install",
+    "tv:launch": "node scripts/run-python.mjs scripts/tv.py launch",
+    "check:browser": "node scripts/check-browser.mjs",
+    "dev:public": "node scripts/run-python.mjs scripts/preview.py --public-fonts",
+    "export:public": "node scripts/run-python.mjs scripts/export-public.py",
+    "check:public": "node scripts/run-python.mjs scripts/check-public.py"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "geiranger",
+    "name": "Geirangerfjord",
+    "location": "Geirangerfjord, Norway",
+    "credit": "Simon Wiedensohler",
+    "source": "https://unsplash.com/photos/h-nbAU92qIo",
+    "download": "https://images.unsplash.com/photo-1661345441183-d3d10b1f4e97?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2559
+    ],
+    "originalSha256": "483966c4b3eafb902bbda97a64da76cd4588aeb5b827a17b2709c51fd82b4af4",
+    "src": "assets/wallpapers/geiranger.jpg",
+    "thumb": "assets/wallpapers/geiranger-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "e94ccbabf0c2e7c07d0f126a5d011de2b6218f94481c9d7f8c476d4bcfbc64b4"
+  },
+  {
+    "id": "naeroyfjord",
+    "name": "Nærøyfjord",
+    "location": "Nærøyfjord, Norway",
+    "credit": "FotoFlo",
+    "source": "https://unsplash.com/photos/nKiTWMoIwVg",
+    "download": "https://images.unsplash.com/photo-1684514571293-89984e5bfc01?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2543
+    ],
+    "originalSha256": "935e60fb7561cf87b4b9d20b8a1e091488251e3fb8ca3725af7ae4622f1ae152",
+    "src": "assets/wallpapers/naeroyfjord.jpg",
+    "thumb": "assets/wallpapers/naeroyfjord-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "0bfa211228c4df60d5e391cf2d453b0d3ee54f0e7acbab14f45ffbb6287e6908"
+  },
+  {
+    "id": "segla",
+    "name": "Segla",
+    "location": "Segla, Senja, Norway",
+    "credit": "Sami Matias Breilin",
+    "source": "https://unsplash.com/photos/vRgVEE9nyc4",
+    "download": "https://images.unsplash.com/photo-1581094935665-144e76b36c25?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "ef2dfa6f1f4a4317410b57ca183de330180953bc9237bc8151469130dbe8b636",
+    "src": "assets/wallpapers/segla.jpg",
+    "thumb": "assets/wallpapers/segla-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "6f9f1ef143b85ca1c016383da6b4c2bfffa64ea2f2d5e9b4bf508292a3d945c4"
+  },
+  {
+    "id": "jotunheimen",
+    "name": "Jotunheimen",
+    "location": "Jotunheimen, Bøverdalen, Norway",
+    "credit": "Karl Hedin",
+    "source": "https://unsplash.com/photos/1POc7uD99h0",
+    "download": "https://images.unsplash.com/photo-1730654218037-bdb7ee947395?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2400
+    ],
+    "originalSha256": "c98bcc1db764d9f1e1a0aad12310f6675b3277dadc51e4da3be10c4703447428",
+    "src": "assets/wallpapers/jotunheimen.jpg",
+    "thumb": "assets/wallpapers/jotunheimen-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "4d1886028afd51d37b5e510a164d434c85243ff0d0385998dc84cca7514fac23"
+  },
+  {
+    "id": "besseggen",
+    "name": "Besseggen",
+    "location": "Besseggen, Jotunheimen, Norway",
+    "credit": "Barnabas Davoti",
+    "source": "https://unsplash.com/photos/FDjX3WVIPs4",
+    "download": "https://images.unsplash.com/photo-1669575673050-916db4e5035f?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2160
+    ],
+    "originalSha256": "9f7c7711c421a49d04aa4bf44262e4c23a7237ee25f1af0478b87608be666110",
+    "src": "assets/wallpapers/besseggen.jpg",
+    "thumb": "assets/wallpapers/besseggen-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "161ea3c718e84f756f26758543cfed609b41d4d7ff5fae4668a680d7702cf9a2"
+  },
+  {
+    "id": "nordstrono",
+    "name": "Nordstrøno woods",
+    "location": "Nordstrøno, Norway",
+    "credit": "Robert Bye",
+    "source": "https://unsplash.com/photos/c5IvumengsE",
+    "download": "https://images.unsplash.com/photo-1475570407181-7a59ce5593da?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2880
+    ],
+    "originalSha256": "6722611916bfc39f3ac5912808710e8fcb2247faab009fc5685d1ccfef5f68ac",
+    "src": "assets/wallpapers/nordstrono.jpg",
+    "thumb": "assets/wallpapers/nordstrono-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "0234b3ed073d321d5fb61e61e29af0ccaf65954c7cfbe53026eef82c38597517"
+  },
+  {
+    "id": "hokoyna",
+    "name": "Hokøyna reflections",
+    "location": "Hokøyna, Vikanes, Norway",
+    "credit": "Jordan Cormack",
+    "source": "https://unsplash.com/photos/jR-HBCMuamc",
+    "download": "https://images.unsplash.com/photo-1773613007146-650c070ffc59?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "199ca75b20f3973ea2c7b939d7de0fb08590c88e998b0f9aa30a40c12f325de5",
+    "src": "assets/wallpapers/hokoyna.jpg",
+    "thumb": "assets/wallpapers/hokoyna-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "a1e71922c03f9604f384873f1483d779a529a409b985598bdfd46a23b36e722d"
+  },
+  {
+    "id": "haukland",
+    "name": "Haukland Beach",
+    "location": "Haukland Beach, Lofoten, Norway",
+    "credit": "Pascal Debrunner",
+    "source": "https://unsplash.com/photos/yFTIGHfdfUE",
+    "download": "https://images.unsplash.com/photo-1533367972136-b8b844e9cfb5?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "55f4121c298e7a988bb5b4c51a0b8a291568ec5b6e6e556ecb25a5a0365ef377",
+    "src": "assets/wallpapers/haukland.jpg",
+    "thumb": "assets/wallpapers/haukland-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "b1d7443ed0b41ebca1dddef2fa9b5d029e81f80f47888e59289b29a6a225b281"
+  },
+  {
+    "id": "reine",
+    "name": "Reine aurora",
+    "location": "Reine, Lofoten, Norway",
+    "credit": "Johny Goerend",
+    "source": "https://unsplash.com/photos/x3WQMj5QkEE",
+    "download": "https://images.unsplash.com/photo-1593378026483-2a1fd46a35bd?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3407,
+      5111
+    ],
+    "originalSha256": "a3827522f0a974f9953683a586db05a02d08885838011ca183de8b8362fad68e",
+    "src": "assets/wallpapers/reine.jpg",
+    "thumb": "assets/wallpapers/reine-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "bca0a123bcf9835898fa82048496ec09ae0a73d5629ccda746d2d2d1a4fb7727"
+  },
+  {
+    "id": "lovatnet",
+    "name": "Lovatnet",
+    "location": "Lovatnet, Loen, Norway",
+    "credit": "Till Daling",
+    "source": "https://unsplash.com/photos/I42fVPVou-k",
+    "download": "https://images.unsplash.com/photo-1656490246727-a58085b306d2?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      2558
+    ],
+    "originalSha256": "c505b350a50b2b323d4715da2237401f22470790406c0beca334f961d1256983",
+    "src": "assets/wallpapers/lovatnet.jpg",
+    "thumb": "assets/wallpapers/lovatnet-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "03a667bd705f0d710b3ba840787d081c75a5b8d2363d9594a3934be4cb96ac46"
+  },
+  {
+    "id": "voringsfossen",
+    "name": "Vøringsfossen",
+    "location": "Vøringsfossen, Eidfjord, Norway",
+    "credit": "Ansgar Scheffold",
+    "source": "https://unsplash.com/photos/_TFQh23YcpU",
+    "download": "https://images.unsplash.com/photo-1635598787151-9e48e9853936?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3840,
+      5757
+    ],
+    "originalSha256": "7651eb1a148bdee387d578cdccd364f052831b022c152f6e6b6b4d5ff513c318",
+    "src": "assets/wallpapers/voringsfossen.jpg",
+    "thumb": "assets/wallpapers/voringsfossen-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "2fab016301298bc18fe21c8d35e333934ac49fce6b192782e98d241dbed8dbf0"
+  },
+  {
+    "id": "sande",
+    "name": "Sande woods",
+    "location": "Sande, Norway",
+    "credit": "Mona Bernhardsen",
+    "source": "https://unsplash.com/photos/4edFZhnPXw4",
+    "download": "https://images.unsplash.com/photo-1682250649166-22298f43be9e?w=3840&q=90&fm=jpg&fit=max",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-10-22",
+    "originalSize": [
+      3724,
+      5586
+    ],
+    "originalSha256": "810e170a29917db97dc430aea628fd8d8700e2f18564ff1361da8d5ddc5a5b31",
+    "src": "assets/wallpapers/sande.jpg",
+    "thumb": "assets/wallpapers/sande-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "backgroundSha256": "ce5b9bfa051cb69bdf86d138e538d655fff837c61b370fb59519cdde4285e350"
+  }
+]
