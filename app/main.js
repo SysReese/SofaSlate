@@ -364,6 +364,7 @@
       home: h, recent: recent, lastApp: h.indexOf(s.lastApp) >= 0 ? s.lastApp : h[0],
       mediaShortcuts: TV8_MEDIA.filter(function (id) { return Array.isArray(s.mediaShortcuts) && s.mediaShortcuts.indexOf(id) >= 0; }),
       mode: pick(s.mode, MODES.map(function (m) { return m.id; }), 'fixed'),
+      standby: pick(s.standby, ['off', '5', '10', '20', '30'], '5'),
       clockFormat: s.clockFormat === '12' ? '12' : '24', weatherLocation: FrameWeather.location(s.weatherLocation) || FrameWeather.location(FrameWeather.initial)
     };
   }
@@ -389,7 +390,7 @@
   }
   function clearSession() { S.undo = []; S.removedAt = {}; S.note = null; S.err = null; }
   function begin() { S.note = null; }
-  function next(home, recent) { var c = lookOf(S.c); c.home = home; c.recent = recent; c.lastApp = S.c.lastApp; c.mode = S.c.mode; c.clockFormat = S.c.clockFormat; c.weatherLocation = S.c.weatherLocation; c.mediaShortcuts = S.c.mediaShortcuts.slice(); return c; }
+  function next(home, recent) { var c = lookOf(S.c); c.home = home; c.recent = recent; c.lastApp = S.c.lastApp; c.mode = S.c.mode; c.standby = S.c.standby; c.clockFormat = S.c.clockFormat; c.weatherLocation = S.c.weatherLocation; c.mediaShortcuts = S.c.mediaShortcuts.slice(); return c; }
   function snap() { return { home: S.c.home.slice(), recent: S.c.recent.slice() }; }
   function pushRecent(list, id) { return [id].concat(without(list, id)).slice(0, 5); }
   function write(c, label) {
@@ -527,7 +528,7 @@
       c.mediaShortcuts.push(id);
     });
     if (added && !S.c.mediaShortcuts.length) c.layout = 'carousel';
-    if (c.mediaShortcuts.length !== S.c.mediaShortcuts.length) write(c, 'Media shortcuts');
+    if (c.mediaShortcuts.length !== S.c.mediaShortcuts.length) { if (top().id === 'setup') S.c = c; else write(c, 'Media shortcuts'); }
   }
 
   /* ---------- Navigation targets ---------- */
@@ -919,13 +920,14 @@
     var n = S.c.home.length;
     return [{ id: 'background', label: 'Background', value: liveOn() ? LIVE_NAMES[S.c.live] : S.c.bg === 'photo' ? wall(S.c.wall).name : VALUE_NAMES[S.c.bg] },
       { id: 'live', label: 'Live wallpaper', value: liveOn() ? LIVE_NAMES[S.c.live] : 'Off' },
-      { id: 'standby', label: 'Standby mode', value: 'After 5 minutes · Start now' },
+      { id: 'standby', label: 'Standby mode', value: standbyLabel() },
       { id: 'layout', label: 'Layout', value: VALUE_NAMES[S.c.layout] },
       { id: 'typography', label: 'Typography', value: FONTS[S.c.font].name },
       { id: 'focus', label: 'Focus', value: VALUE_NAMES[S.c.focus] + (materialApplies() ? ', ' + VALUE_NAMES[S.c.material] : '') },
       { id: 'editor', label: 'Apps on Home', value: n + (n === 1 ? ' app' : ' apps') },
       { id: 'weather', label: 'Weather and clock', value: S.c.weatherLocation.name + ', ' + S.c.clockFormat + '-hour time' },
-      { id: 'samsung', label: 'Samsung', value: 'Home and TV settings' }];
+      { id: 'samsung', label: 'Samsung', value: 'Home and TV settings' },
+      { id: 'setup', label: 'Setup wizard', value: 'Theme, layout and apps' }];
   }
   function settingsIds() { return settingsRows().map(function (r) { return r.id; }); }
   V.settings = {
@@ -942,7 +944,8 @@
     point: function (t, z, i, id) { if (z === 'row' && id) { t.f.id = id; this.key(t, 'ok'); } }
   };
   function settingsOk(id) {
-    if (id === 'editor') openEditor('settings');
+    if (id === 'setup') openSetup(false);
+    else if (id === 'editor') openEditor('settings');
     else if (id === 'weather') push({ id: 'weather', f: { id: 'format24' }, query: '', results: [], message: '', searching: false });
     else openAppearance(id);
   }
@@ -1047,9 +1050,14 @@
   function detailSections(t) {
     var flat = S.c.bg !== 'photo' || liveOn(), inactive = !materialApplies();
     function options(axis, values, disabled) { return values.map(function (value) { return choice(axis, value, disabled); }); }
-    if (t.group === 'standby') return [{ id: 'standby', title: 'A quieter Home', items: [
-      { action: 'standby.start', label: 'Start now', description: 'Wallpaper, time, date and temperature only' }
-    ], reason: 'Starts automatically after 5 minutes without input on Home. Press a remote button to bring the controls back. The screen stays on.' }];
+    if (t.group === 'standby') return [
+      { id: 'standby', title: 'After this long without input', horizontal: true, items: STANDBY_CHOICES.map(function (value) {
+          return { action: 'standby.' + value, axis: 'standby', value: value, label: value === 'off' ? 'Off' : value + ' minutes' };
+        }), reason: 'Hides the controls and keeps the wallpaper, time, date and temperature. Any remote button brings them back. The screen stays on.' },
+      { id: 'start', title: '', items: [
+        { action: 'standby.start', label: 'Start now', description: 'Wallpaper, time, date and temperature only' }
+      ], reason: S.c.standby === 'off' ? 'Standby is off. Choose a delay above to turn it on.' : 'Starts automatically after ' + S.c.standby + ' minutes without input on Home.' }
+    ];
     if (t.group === 'live') return [{ id: 'live', title: '', items: options('live', LOOK_VALUES.live).map(function (item) {
       var clip = FrameLive.item(item.value);
       item.description = clip ? clip.description : 'Return to your selected photo';
@@ -1109,6 +1117,15 @@
     c = next(S.c.home.slice(), S.c.recent.slice()); c.mode = value;
     if (!write(c, 'Wallpaper rotation')) S.lookError = { type: 'save', patch: { mode: value }, row: 'mode', transient: false };
   }
+  function applyStandby(value) {
+    var c;
+    if (STANDBY_CHOICES.indexOf(value) < 0 || value === S.c.standby) return;
+    S.err = null;
+    c = next(S.c.home.slice(), S.c.recent.slice()); c.standby = value;
+    if (!write(c, 'Standby mode')) return;
+    stopStandbyTimer();
+    if (value === 'off') standbyActivity();
+  }
   function detailBack() { cancelLook(); S.err = null; pop(); }
   function detailOk(t, item) {
     var patch = {}, error = S.lookError;
@@ -1120,6 +1137,7 @@
       else if (error) setLook(error.patch, { row: error.row });
     } else if (item.action === 'live.retry') FrameLive.retry();
     else if (item.action === 'standby.start') enterStandby();
+    else if (item.axis === 'standby') applyStandby(item.value);
     else if (item.axis === 'mode') applyRotation(item.value);
     else if (item.axis) { patch[item.axis] = item.value; setLook(patch, { row: item.axis }); }
     else if (item.action === 'background.wallpaper') openWallpaper();
@@ -1172,6 +1190,210 @@
     point: function (t, z, i) { if (z === 'act') { t.f.b = i; this.key(t, 'ok'); } }
   };
 
+  /* ---------- First-run setup ---------- */
+  var SETUP_STEPS = ['welcome', 'theme', 'photo', 'layout', 'clock', 'standby', 'apps', 'done'];
+  var SETUP_INFO = {
+    welcome: { title: 'Welcome', sub: 'Six short steps to make this screen yours. Everything here can be changed later in Settings.' },
+    theme: { title: 'Pick a theme', sub: 'A theme is a set of photos. The Home preview updates as you choose.' },
+    photo: { title: 'Choose a photo', sub: 'This is your Home background. You can change it any time.' },
+    layout: { title: 'Choose a layout', sub: 'How your apps sit on the screen.' },
+    clock: { title: 'Clock and weather', sub: 'Time format, and the city used for the temperature.' },
+    standby: { title: 'Standby mode', sub: 'After a while without input the controls hide and the photo stays.' },
+    apps: { title: 'Apps on Home', sub: 'Pick up to nine apps from those already installed on this TV.' },
+    done: { title: 'All set', sub: 'SofaSlate is ready. Settings holds everything you chose.' }
+  };
+  var SETUP_THEMES = [
+    { id: 'fjord', name: 'Fjords', note: 'Norwegian water, rock and weather' },
+    { id: 'nature', name: 'Nature', note: 'Forest, mountain and lake' },
+    { id: 'city', name: 'City lights', note: 'Skylines after dark' },
+    { id: 'neon', name: 'Neon nights', note: 'Wet streets and glowing signs' },
+    { id: 'animals', name: 'Animals', note: 'Wildlife in the frame' },
+    { id: 'cars', name: 'Cars', note: 'Metal, paint and open road' },
+    { id: 'sky', name: 'Night sky', note: 'Aurora over still water' },
+    { id: 'minimal', name: 'Minimal', note: 'Empty land and clean lines' }
+  ];
+  function setupThemeWalls(id) { return WALLS.filter(function (w) { return (w.theme || 'fjord') === id; }); }
+  function setupThemeOf(wallId) { var w = wall(wallId); return (w && w.theme) || 'fjord'; }
+  function setupContinue(label, detail) { return [{ action: 'setup.next', label: label || 'Continue', detail: detail || '' }]; }
+  function setupRows(t) {
+    var key = SETUP_STEPS[t.step], rows = [], theme = t.theme || setupThemeOf(S.c.wall), list;
+    if (key === 'welcome') return [[{ action: 'setup.next', label: 'Start', detail: 'About a minute' }]];
+    if (key === 'theme') {
+      SETUP_THEMES.forEach(function (th) {
+        var first = setupThemeWalls(th.id)[0];
+        rows.push([{ action: 'setup.theme.' + th.id, label: th.name, detail: th.note, thumb: first ? first.thumb : '', applied: theme === th.id }]);
+      });
+      rows.push(setupContinue('Continue', 'Next: choose a photo'));
+      return rows;
+    }
+    if (key === 'photo') {
+      list = setupThemeWalls(theme);
+      list.forEach(function (w) {
+        rows.push([{ action: 'setup.photo.' + w.id, label: w.name, detail: w.location, thumb: w.thumb, applied: S.c.wall === w.id }]);
+      });
+      rows.push(setupContinue('Continue', 'Next: choose a layout'));
+      return rows;
+    }
+    if (key === 'layout') {
+      [['list', 'List', 'Apps in one calm column'], ['dock', 'Dock', 'A row of apps along the bottom'], ['carousel', 'Carousel', 'One large tile at a time']].forEach(function (row) {
+        rows.push([{ action: 'setup.layout.' + row[0], label: row[1], detail: row[2], applied: S.c.layout === row[0] }]);
+      });
+      rows.push(setupContinue('Continue', 'Next: clock and weather'));
+      return rows;
+    }
+    if (key === 'clock') {
+      [['24', '24-hour time', '18:40', S.c.clockFormat === '24'], ['12', '12-hour time', '6:40 PM', S.c.clockFormat === '12']].forEach(function (row) {
+        rows.push([{ action: 'setup.clock.' + row[0], label: row[1], detail: row[2], applied: row[3] }]);
+      });
+      rows.push([{ action: 'setup.city', label: 'Change city', detail: S.c.weatherLocation.name + ', ' + (S.c.weatherLocation.country || '') }]);
+      rows.push(setupContinue('Continue', 'Next: standby mode'));
+      return rows;
+    }
+    if (key === 'standby') {
+      STANDBY_CHOICES.forEach(function (value) {
+        rows.push([{ action: 'setup.standby.' + value, label: value === 'off' ? 'Off' : 'After ' + value + ' minutes', detail: value === 'off' ? 'Controls stay on screen' : 'Hide the controls, keep the photo', applied: S.c.standby === value }]);
+      });
+      rows.push(setupContinue('Continue', 'Next: apps'));
+      return rows;
+    }
+    if (key === 'apps') {
+      if (catalog.error) rows.push([{ action: 'setup.apps.refresh', label: 'Try again', detail: 'Could not read the installed apps' }]);
+      else if (!catalog.loaded) rows.push([{ action: 'setup.apps.refresh', label: 'Reading installed apps', detail: 'A moment' }]);
+      else ALPHA.forEach(function (id) {
+        var a = app(id);
+        if (!a) return;
+        rows.push([{ action: 'setup.app.' + id, label: a.name, detail: S.c.home.indexOf(id) >= 0 ? 'On Home' : 'Press OK to add', applied: S.c.home.indexOf(id) >= 0 }]);
+      });
+      rows.push(setupContinue('Continue', 'Next: finish'));
+      return rows;
+    }
+    rows.push([{ action: 'setup.finish', label: 'Finish setup', detail: 'Save these choices' }]);
+    rows.push([{ action: 'setup.cancel', label: 'Leave without saving', detail: t.first ? 'Start again later from Settings' : 'Keep the previous setup' }]);
+    return rows;
+  }
+  function setupFocusIndex(t, rows) { for (var i = 0; i < rows.length; i++) if (rows[i][0].action === t.f.action) return i; return -1; }
+  function setupGo(t, step) {
+    var rows, applied;
+    t.step = clamp(step, 0, SETUP_STEPS.length - 1);
+    if (SETUP_STEPS[t.step] === 'photo' && !t.theme) t.theme = setupThemeOf(S.c.wall);
+    if (SETUP_STEPS[t.step] === 'apps' && !catalog.loaded && !catalog.loading) refreshCatalog();
+    S.note = null;
+    rows = setupRows(t);
+    applied = rows.filter(function (row) { return row[0].applied; })[0];
+    if (rows.length) t.f.action = (applied || rows[0])[0].action;
+  }
+  function setupFinish(t) {
+    if (!write(S.c, 'Setup')) return;
+    t.finished = true;
+    pop();
+    S.note = 'Setup saved.';
+  }
+  function setupCancel(t) {
+    if (t.step > 0 && t.first) { setupGo(t, t.step - 1); return; }
+    if (!t.first) {
+      try { S.c = clean(JSON.parse(t.orig)); } catch (e) {}
+      restoreLook();
+      S.note = 'Setup closed. Nothing changed.';
+    }
+    pop();
+    syncStandby();
+  }
+  function setupBack(t) {
+    if (t.step > 0) { setupGo(t, t.step - 1); return; }
+    if (t.first) { S.note = 'Finish setup to start using SofaSlate.'; return; }
+    setupCancel(t);
+  }
+  function setupToggleApp(t, id) {
+    var h = S.c.home.slice(), at = h.indexOf(id);
+    if (at >= 0) {
+      if (h.length <= 1) { S.note = 'Keep at least one app on Home.'; return; }
+      h.splice(at, 1);
+    } else {
+      if (h.length >= CAP) { S.note = 'Home holds up to ' + CAP + ' apps.'; return; }
+      h.push(id);
+    }
+    S.note = null;
+    S.c.home = h;
+    S.c.recent = without(S.c.recent, id);
+  }
+  function setupOk(t, item) {
+    var id = item.action, value;
+    if (id === 'setup.next') { setupGo(t, t.step + 1); return; }
+    if (id === 'setup.finish') { setupFinish(t); return; }
+    if (id === 'setup.cancel') { setupCancel(t); return; }
+    if (id.indexOf('setup.theme.') === 0) {
+      value = id.slice(12); t.theme = value;
+      if (setupThemeWalls(value)[0]) setLook({ wall: setupThemeWalls(value)[0].id }, { transient: true });
+      return;
+    }
+    if (id.indexOf('setup.photo.') === 0) { setLook({ wall: id.slice(12) }, { transient: true }); return; }
+    if (id.indexOf('setup.layout.') === 0) { setLook({ layout: id.slice(13) }, { transient: true }); return; }
+    if (id.indexOf('setup.clock.') === 0) { S.c.clockFormat = id.slice(12) === '12' ? '12' : '24'; return; }
+    if (id === 'setup.city') { push({ id: 'weather', f: { id: 'format24' }, query: '', results: [], message: '', searching: false }); return; }
+    if (id.indexOf('setup.standby.') === 0) {
+      value = id.slice(14);
+      if (STANDBY_CHOICES.indexOf(value) >= 0) { S.c.standby = value; stopStandbyTimer(); }
+      return;
+    }
+    if (id === 'setup.apps.refresh') { refreshCatalog(); return; }
+    if (id.indexOf('setup.app.') === 0) { setupToggleApp(t, id.slice(10)); return; }
+  }
+  function openSetup(first) {
+    var t = push({ id: 'setup', step: 0, first: !!first, theme: setupThemeOf(S.c.wall), f: { action: 'setup.next' }, orig: JSON.stringify(serialise(S.c)) });
+    S.err = null; S.note = null;
+    return t;
+  }
+  var SETUP_VIEW = {
+    norm: function (t) {
+      var rows = setupRows(t);
+      t.step = clamp(t.step, 0, SETUP_STEPS.length - 1);
+      if (!rows.length) return;
+      if (setupFocusIndex(t, rows) < 0) t.f.action = rows[0][0].action;
+    },
+    key: function (t, k) {
+      var rows = setupRows(t), i = setupFocusIndex(t, rows);
+      if (i < 0) i = 0;
+      if (k === 'back') { setupBack(t); return; }
+      if (k === 'ok') { setupOk(t, rows[i][0]); return; }
+      if (k === 'up') t.f.action = rows[clamp(i - 1, 0, rows.length - 1)][0].action;
+      else if (k === 'down') t.f.action = rows[clamp(i + 1, 0, rows.length - 1)][0].action;
+      else if (k === 'left' || k === 'right') t.f.action = rows[clamp(i + (k === 'left' ? -1 : 1), 0, rows.length - 1)][0].action;
+    },
+    point: function (t, z, i, action) {
+      if (z !== 'setup' || !action) return;
+      t.f.action = action;
+      setupOk(t, setupRows(t)[Math.max(0, setupFocusIndex(t, setupRows(t)))][0]);
+    }
+  };
+  V.setup = SETUP_VIEW;
+  function renderSetup(t) {
+    var key, info, rows, focus;
+    if (t.id !== 'setup') { setupEl.hidden = true; stage.classList.remove('is-setup'); return; }
+    stage.classList.add('is-setup');
+    setupEl.hidden = false;
+    setupEl.setAttribute('aria-modal', 'true');
+    key = SETUP_STEPS[t.step]; info = SETUP_INFO[key];
+    rows = setupRows(t);
+    setupStepEl.textContent = 'Step ' + (t.step + 1) + ' of ' + SETUP_STEPS.length;
+    setupTitleEl.textContent = info.title;
+    setupSubEl.textContent = info.sub;
+    setupBodyEl.innerHTML = rows.map(function (row) {
+      var item = row[0];
+      return '<button type="button" tabindex="-1" class="setup-row' + (item.action === t.f.action ? ' is-focus' : '') + (item.applied ? ' is-applied' : '') + '"'
+        + ' data-z="setup" data-i="0" data-id="' + esc(item.action) + '" data-action="' + esc(item.action) + '"'
+        + ' aria-label="' + esc(item.label + (item.detail ? '. ' + item.detail : '')) + '">'
+        + (item.thumb ? '<img src="' + esc(item.thumb) + '" alt="">' : '')
+        + '<span class="setup-copy"><span class="setup-name">' + esc(item.label) + '</span>'
+        + (item.detail ? '<span class="setup-detail">' + esc(item.detail) + '</span>' : '') + '</span>'
+        + (item.applied ? '<span class="setup-tick" aria-hidden="true">' + icon('check') + '</span>' : '')
+        + '</button>';
+    }).join('');
+    setupStatusEl.textContent = S.err ? 'Could not save. OK tries again.' : (S.note || '');
+    setupHintEl.textContent = t.step === 0 ? 'OK start · Back leaves it for later' : 'OK choose · Back returns';
+    focus = setupBodyEl.querySelector('.is-focus');
+    if (focus && focus.scrollIntoView) { try { focus.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+
   /* ---------- Dispatch ---------- */
   function norm() { var t = top(), v = V[t.id]; if (v.norm) v.norm(t); }
   function press(k) {
@@ -1198,6 +1420,7 @@
   var utPlates = [$('utLens'), $('utLensAlt')], utFields = [$('utField'), $('utFieldAlt')], utPlateIndex = 0, utPlateKey = null;
   var photoMode = null, photoTransitionToken = 0;
   var sheetEl = $('sheet'), sheetView = $('sheetView');
+  var setupEl = $('setup'), setupStepEl = $('setupStep'), setupTitleEl = $('setupTitle'), setupSubEl = $('setupSub'), setupBodyEl = $('setupBody'), setupStatusEl = $('setupStatus'), setupHintEl = $('setupHint');
   var IMG = { photo: $('photo'), mat: $('matImg'), bg: $('sheetBg'), field: $('phFieldImg'), fieldAlt: $('phFieldImgAlt'), utility: $('utFieldImg'), utilityAlt: $('utFieldImgAlt') };
   var sheetKey = '', slotEls = {}, dockEdgeFrame = 0, dockEdgeUntil = 0, dockAnchorCenter = 960;
   var appliedPalette = null, appliedPhoto = null, appliedFont = null, appliedFontMetrics = null;
@@ -1247,6 +1470,7 @@
     if (!sheet || t.id === 'quick') renderHome(t);
     renderSheet(t, sheet);
     renderAppearance(t);
+    renderSetup(t);
     renderFocusStatus(t);
     [utilsEl, dock, dockAction, phScene].forEach(function (el) { el.setAttribute('aria-hidden', standby ? 'true' : 'false'); });
     syncLive();
@@ -1256,7 +1480,7 @@
   var liveFocused = true, liveAway = false, booted = false;
   function syncLive() {
     FrameLive.setScene(liveOn(S.shown) ? S.shown.live : 'off');
-    FrameLive.setRunning(liveFocused && !liveAway && !document.hidden && booted && (top().id === 'home' || isSettingsDetail(top())));
+    FrameLive.setRunning(liveFocused && !liveAway && !document.hidden && booted && (top().id === 'home' || top().id === 'setup' || isSettingsDetail(top())));
     FrameDevice.keepAwake(liveFocused && !liveAway && !document.hidden && top().id === 'home');
   }
 
@@ -1271,7 +1495,7 @@
 
   function homeState(t) {
     var h = S.c.home, hs = { mode: 'browse', zone: null, i: Math.max(0, ensureSel()), u: -1, lifted: false, from: -1, arr: null, items: h.map(function (id) { return { key: id, kind: 'app', id: id }; }) };
-    if (isSettingsDetail(t)) hs.zone = 'preview';
+    if (isSettingsDetail(t) || t.id === 'setup') hs.zone = 'preview';
     else if (t.id === 'home') { hs.zone = t.f.zone; hs.u = t.f.u; }
     return hs;
   }
@@ -1714,9 +1938,14 @@
   }
   /* Keep the retry or membership state on the focused control. The stage-level line
      shares its position without changing the control's identity or key behaviour. */
+  function uiRoot() {
+    var t = top();
+    if (t.id === 'setup') return setupEl;
+    return isSettingsDetail(t) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl;
+  }
   function renderFocusStatus(t) {
-    if (isSettingsDetail(t)) { focusStatus.className = 'focus-status'; return; }
-    var root = isSettingsDetail(top()) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl, active = root.querySelectorAll('.is-focus[data-action]'), target = null, text = S.err ? 'Not saved. OK tries again.' : '', i, r, sr, scale, x, y, w, action, solid, photoRow = false, photoFree = false;
+    if (isSettingsDetail(t) || t.id === 'setup') { focusStatus.className = 'focus-status'; return; }
+    var root = uiRoot(), active = root.querySelectorAll('.is-focus[data-action]'), target = null, text = S.err ? 'Not saved. OK tries again.' : '', i, r, sr, scale, x, y, w, action, solid, photoRow = false, photoFree = false;
     Array.prototype.forEach.call(stage.querySelectorAll('.has-local-status'), function (el) { el.className = el.className.replace(/\s+has-local-status/g, ''); });
     for (i = 0; i < active.length; i++) if (renderedAction(active[i])) { target = active[i]; break; }
     if (!text && t.id === 'arrange' && (t.f.zone === 'act' || t.f.zone === 'tiles')) {
@@ -2049,17 +2278,22 @@
 
   /* ---------- Lifecycle and remote input ---------- */
   var standby = false, standbyTimer = 0, standbyDeadline = 0, wakeKey = null;
-  var STANDBY_MS = 300000;
+  var STANDBY_CHOICES = ['off', '5', '10', '20', '30'];
+  function standbyMs() { var v = S.c && S.c.standby; return v === 'off' ? 0 : (parseInt(v, 10) || 5) * 60000; }
+  function standbyLabel() {
+    var v = S.c && S.c.standby;
+    return v === 'off' ? 'Off' : 'After ' + (parseInt(v, 10) || 5) + ' minutes';
+  }
   function stopStandbyTimer() { clearTimeout(standbyTimer); standbyTimer = 0; standbyDeadline = 0; }
   function standbyActivity() {
     var was = standby;
     standby = false; stopStandbyTimer();
     return was;
   }
-  function standbyEligible() { return fontsReady && !document.hidden && liveFocused && !liveAway && !busy && top().id === 'home' && !S.pending; }
+  function standbyEligible() { return fontsReady && !document.hidden && liveFocused && !liveAway && !busy && standbyMs() > 0 && top().id === 'home' && !S.pending; }
   function syncStandby() {
     if (standby || !standbyEligible()) { stopStandbyTimer(); return; }
-    if (!standbyDeadline) standbyDeadline = Date.now() + STANDBY_MS;
+    if (!standbyDeadline) standbyDeadline = Date.now() + standbyMs();
     if (standbyTimer) return;
     standbyTimer = setTimeout(function () {
       standbyTimer = 0;
@@ -2121,12 +2355,12 @@
     return el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== 'hidden';
   }
   function focusedAction() {
-    var root = isSettingsDetail(top()) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl, els = root.querySelectorAll('.is-focus[data-action]'), i;
+    var root = uiRoot(), els = root.querySelectorAll('.is-focus[data-action]'), i;
     for (i = 0; i < els.length; i++) if (renderedAction(els[i])) return els[i].getAttribute('data-action');
     return null;
   }
   function activate(action) {
-    var root = isSettingsDetail(top()) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl, els = root.querySelectorAll('[data-action]'), i;
+    var root = uiRoot(), els = root.querySelectorAll('[data-action]'), i;
     if (action === 'appearance.bg' && top().id === 'appearance' && top().group === 'background') action = 'background.wallpaper';
     if (action === 'settings.appearance' && top().id === 'settings') action = 'settings.group.background';
     for (i = 0; i < els.length; i++) if (renderedAction(els[i]) && els[i].getAttribute('data-action') === action) { pointAt(els[i]); return true; }
@@ -2209,13 +2443,14 @@
     out.fonts = { available: LOOK_VALUES.font.slice(), loaded: Object.keys(fontMetrics).filter(function (id) { return !fontMetrics[id].fallback; }), baselineFallback: !!(fontMetrics.manrope && fontMetrics.manrope.fallback), error: S.lookError && S.lookError.type === 'font' ? S.lookError : null };
     out.rotation = { activeMs: activeMs + (activeSince ? Date.now() - activeSince : 0), active: !!activeSince };
     out.liveAnimation = FrameLive.state();
-    out.standby = { active: standby, delayMs: STANDBY_MS, deadline: standbyDeadline };
+    out.standby = { active: standby, delayMs: standbyMs(), choice: S.c.standby, deadline: standbyDeadline };
     out.draft = t.lifted ? { id: t.lifted.id, order: t.lifted.order.slice() } : null;
     out.settingsGroup = t.id === 'wallpaper' ? 'wallpaper' : t.id === 'appearance' ? t.group : null;
     out.focusedChoice = item && item.axis ? { axis: item.axis, value: item.value, action: item.action, disabled: item.disabled } : null;
     out.candidate = out.focusedChoice ? { axis: item.axis, value: item.value, action: item.action, pending: !!S.pending, pendingTarget: S.pending ? S.pending.target : null } : null;
     out.wallpaperPicker = t.id === 'wallpaper' ? { candidate: WALLS[t.i].id, applied: S.c.wall, shown: S.wallShown, pending: t.previewDue || S.wallPending,
       queuedApplying: !!t.applyPending, applyPending: t.applyPending, failed: t.failedId, zone: t.f.zone, top: t.top, visible: WALL_VISIBLE, backdrop: IMG.bg.src } : null;
+    out.setup = t.id === 'setup' ? { step: t.step, name: SETUP_STEPS[t.step], first: !!t.first, theme: t.theme || null, options: setupRows(t).map(function (row) { return row[0].action; }) } : null;
     out.undo = S.undo.map(function (u) { return u.label; }); out.storageOk = storageOk;
     return JSON.parse(JSON.stringify(out));
   };
@@ -2252,7 +2487,9 @@
   }
   FrameLive.onStatus = function () { if (fontsReady) render(); };
   cueL.innerHTML = icon('left'); cueR.innerHTML = icon('right');
+  var hadSaved = !!load();
   initialise();
+  if (!hadSaved) openSetup(true);
   setLook({}, { transient: true, startup: true });
   norm(); render(); fit(); focusStage(); updateClock(); syncRotation();
   requestAnimationFrame(function () { requestAnimationFrame(bootDone); });

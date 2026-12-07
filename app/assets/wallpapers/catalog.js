@@ -1,4 +1,4 @@
-/* Norwegian places, verified photo sources and offline rendering parameters. */
+/* Curated photography, verified sources and offline rendering parameters. */
 window.CleanFrameWallpapers = [
   {
     "id": "geiranger",
@@ -18,7 +18,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "naeroyfjord",
@@ -38,7 +39,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "segla",
@@ -58,7 +60,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "jotunheimen",
@@ -78,7 +81,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "besseggen",
@@ -98,7 +102,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "nordstrono",
@@ -118,7 +123,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "hokoyna",
@@ -138,7 +144,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "haukland",
@@ -158,7 +165,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "reine",
@@ -178,7 +186,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "lovatnet",
@@ -198,7 +207,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "voringsfossen",
@@ -218,7 +228,8 @@ window.CleanFrameWallpapers = [
     "dockQuiet": false,
     "clockMist": true,
     "locationInk": "#fff",
-    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
   },
   {
     "id": "sande",
@@ -229,6 +240,217 @@ window.CleanFrameWallpapers = [
     "tone": "light",
     "credit": "Mona Bernhardsen",
     "source": "https://unsplash.com/photos/4edFZhnPXw4",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)",
+    "theme": "fjord"
+  },
+  {
+    "id": "mountainlake",
+    "name": "Mountain lake",
+    "location": "Alpine lake",
+    "src": "assets/wallpapers/mountainlake.jpg",
+    "thumb": "assets/wallpapers/mountainlake-thumb.jpg",
+    "tone": "light",
+    "credit": "Max Bürgi",
+    "source": "https://unsplash.com/photos/jKuQsF67I14",
+    "theme": "nature",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "mistyforest",
+    "name": "Misty forest",
+    "location": "Misty forest",
+    "src": "assets/wallpapers/mistyforest.jpg",
+    "thumb": "assets/wallpapers/mistyforest-thumb.jpg",
+    "tone": "dark",
+    "credit": "Marcin Kolodziejczak",
+    "source": "https://unsplash.com/photos/yF--zAzHJg8",
+    "theme": "nature",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "skylinenight",
+    "name": "Skyline at night",
+    "location": "City skyline",
+    "src": "assets/wallpapers/skylinenight.jpg",
+    "thumb": "assets/wallpapers/skylinenight-thumb.jpg",
+    "tone": "dark",
+    "credit": "Diane Picchiottino",
+    "source": "https://unsplash.com/photos/EZ_SHxykcgw",
+    "theme": "city",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "citybridge",
+    "name": "Harbour at night",
+    "location": "Harbour at night",
+    "src": "assets/wallpapers/citybridge.jpg",
+    "thumb": "assets/wallpapers/citybridge-thumb.jpg",
+    "tone": "dark",
+    "credit": "Zhen Yao",
+    "source": "https://unsplash.com/photos/WCneKcsTj6U",
+    "theme": "city",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "neonlanes",
+    "name": "Neon lanes",
+    "location": "Neon lanes",
+    "src": "assets/wallpapers/neonlanes.jpg",
+    "thumb": "assets/wallpapers/neonlanes-thumb.jpg",
+    "tone": "dark",
+    "credit": "masahiro miyagi",
+    "source": "https://unsplash.com/photos/mGs7oMPLB-c",
+    "theme": "neon",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "neonalley",
+    "name": "Neon alley",
+    "location": "Neon alley",
+    "src": "assets/wallpapers/neonalley.jpg",
+    "thumb": "assets/wallpapers/neonalley-thumb.jpg",
+    "tone": "dark",
+    "credit": "Mateo Krossler",
+    "source": "https://unsplash.com/photos/2GwazRi8fJY",
+    "theme": "neon",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "snowfox",
+    "name": "Snow fox",
+    "location": "Snow fox",
+    "src": "assets/wallpapers/snowfox.jpg",
+    "thumb": "assets/wallpapers/snowfox-thumb.jpg",
+    "tone": "light",
+    "credit": "Jeremy Hynes",
+    "source": "https://unsplash.com/photos/gfqkrJb7Vro",
+    "theme": "animals",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "redroadster",
+    "name": "Red roadster",
+    "location": "Red roadster",
+    "src": "assets/wallpapers/redroadster.jpg",
+    "thumb": "assets/wallpapers/redroadster-thumb.jpg",
+    "tone": "light",
+    "credit": "Chris Henry",
+    "source": "https://unsplash.com/photos/rfHf7wO3hFU",
+    "theme": "cars",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "location": "Aurora borealis",
+    "src": "assets/wallpapers/aurora.jpg",
+    "thumb": "assets/wallpapers/aurora-thumb.jpg",
+    "tone": "dark",
+    "credit": "Niklas Jonasson",
+    "source": "https://unsplash.com/photos/ZPbfvIN4NXs",
+    "theme": "sky",
+    "ut": {
+      "tr": "mist",
+      "br": "mist"
+    },
+    "frostVeil": 0.3,
+    "listColumn": 3,
+    "dockQuiet": false,
+    "clockMist": true,
+    "locationInk": "#fff",
+    "locationShadow": "0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.65)"
+  },
+  {
+    "id": "dunes",
+    "name": "Dunes",
+    "location": "Sand dunes",
+    "src": "assets/wallpapers/dunes.jpg",
+    "thumb": "assets/wallpapers/dunes-thumb.jpg",
+    "tone": "light",
+    "credit": "Wolfgang Hasselmann",
+    "source": "https://unsplash.com/photos/pVr6wvUneMk",
+    "theme": "minimal",
     "ut": {
       "tr": "mist",
       "br": "mist"

@@ -28,3 +28,20 @@ Runtime paths, original and background hashes, and download URLs are recorded in
 Public fonts are Manrope, Geist and Newsreader under SIL OFL 1.1. Their licence texts are beside the assets; Geist and Newsreader source URLs and hashes are in `app/assets/fonts/SOURCES.json`.
 
 Icon sources, exact revisions and adaptation notes are in `app/assets/icons/SOURCES.json` and `ADDITIONAL-SOURCES.json`. ABC and SBS use the MIT Custom Brand Icons source at revision `a53cabf49bf439023a8f33585af30d783bffe51b`; ABC is recoloured from `abc-australia.svg`, and SBS is the extracted feather contour from `sbs-chill.svg`. The Disney+ icon also uses that project under MIT. Other service icons use Simple Icons under CC0. Utility outlines are original CleanFrame drawings. See [third-party notices](../THIRD_PARTY_NOTICES.md) for the retained licence texts and trademark scope.
+
+## Theme collection - 1.2.0
+
+Reviewed on 7 December 2026. These ten photographs were added for the setup wizard themes. Each page displayed the credited photographer and free use under the [Unsplash License](https://unsplash.com/license); paid collection previews were rejected. Captions name the scene rather than a place, because no location was verified.
+
+| Wallpaper | Theme | On-screen caption | Photographer | Source |
+| --- | --- | --- | --- | --- |
+| Mountain lake | Nature | Alpine lake | Max Bürgi | [Photo and licence](https://unsplash.com/photos/jKuQsF67I14) |
+| Misty forest | Nature | Misty forest | Marcin Kolodziejczak | [Photo and licence](https://unsplash.com/photos/yF--zAzHJg8) |
+| Skyline at night | City lights | City skyline | Diane Picchiottino | [Photo and licence](https://unsplash.com/photos/EZ_SHxykcgw) |
+| Harbour at night | City lights | Harbour at night | Zhen Yao | [Photo and licence](https://unsplash.com/photos/WCneKcsTj6U) |
+| Neon lanes | Neon nights | Neon lanes | masahiro miyagi | [Photo and licence](https://unsplash.com/photos/mGs7oMPLB-c) |
+| Neon alley | Neon nights | Neon alley | Mateo Krossler | [Photo and licence](https://unsplash.com/photos/2GwazRi8fJY) |
+| Snow fox | Animals | Snow fox | Jeremy Hynes | [Photo and licence](https://unsplash.com/photos/gfqkrJb7Vro) |
+| Red roadster | Cars | Red roadster | Chris Henry | [Photo and licence](https://unsplash.com/photos/rfHf7wO3hFU) |
+| Aurora | Night sky | Aurora borealis | Niklas Jonasson | [Photo and licence](https://unsplash.com/photos/ZPbfvIN4NXs) |
+| Dunes | Minimal | Sand dunes | Wolfgang Hasselmann | [Photo and licence](https://unsplash.com/photos/pVr6wvUneMk) |

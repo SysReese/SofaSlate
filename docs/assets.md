@@ -37,6 +37,12 @@ Use `<id>-original.jpg` filenames and the original downloads recorded in `SOURCE
 
 For another photo, add its source/credit and verified location to `SOURCES.json`, prepare its background and thumbnail, add the gallery entry in `catalog.js`, generate the four registered materials and panel backdrop, then measure and review its foreground metadata. The location caption follows the displayed photo and is hidden on flat backgrounds. Keep the crop identical across all assets. Run source and browser checks before packaging.
 
+## Themes
+
+Each gallery entry carries a `theme` value. The twelve Norwegian photographs are `fjord`; the ten added in 1.2.0 cover `nature`, `city`, `neon`, `animals`, `cars`, `sky` and `minimal`. The setup wizard groups the gallery by this field, so a new theme needs at least one entry in `catalog.js` and `SOURCES.json`, and a name and note in the wizard's `SETUP_THEMES` list.
+
+The new photographs were cropped to 1920 x 1080 at quality 92 from 3840-pixel originals, then run through `node scripts/build-materials.mjs` with the same recipe as the Norwegian set. Their `Soft`, `Frost` and `Clear tint` materials still need a per-photo visual review on the TV before a release claims them; the browser checks only prove that every registered file loads.
+
 Source pages and licence observations are recorded in [asset sources](asset-sources.md).
 
 ## Optional live winter scenes

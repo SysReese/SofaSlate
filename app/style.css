@@ -327,11 +327,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 
 /* Settings overview: each group carries one short, committed summary. */
 .settings-overview{position:absolute;left:112px;top:212px;width:1056px}
-.settings-group{width:100%;height:76px;padding:4px 32px 4px 28px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:32px;color:var(--ink);transition:background-color 140ms linear,color 140ms linear}
-.settings-group+.settings-group{margin-top:6px}
+.settings-group{width:100%;height:68px;padding:2px 32px 2px 28px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:32px;color:var(--ink);transition:background-color 140ms linear,color 140ms linear}
+.settings-group+.settings-group{margin-top:5px}
 .settings-group-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
-.settings-group-name{font-size:32px;line-height:36px;font-weight:500;letter-spacing:-.6px}
-.settings-group-value{font-size:24px;line-height:28px;color:var(--mute);white-space:nowrap}
+.settings-group-name{font-size:30px;line-height:34px;font-weight:500;letter-spacing:-.6px}
+.settings-group-value{font-size:22px;line-height:26px;color:var(--mute);white-space:nowrap}
 .settings-group>.ico{width:30px;height:30px;color:var(--mute)}
 .settings-group.is-focus{background:var(--solid);color:var(--solid-ink)}
 .settings-group.is-focus .settings-group-value,.settings-group.is-focus>.ico{color:var(--solid-mute)}
@@ -702,3 +702,28 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .detail-standby .setting-reason{max-width:650px;margin-top:28px;line-height:38px}
 .detail-live .appearance-rows.live-library{height:624px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .detail-live .appearance-rows.live-library::-webkit-scrollbar{display:none}
+
+/* ---------- First-run setup ---------- */
+.setup{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.setup[hidden]{display:none}
+.stage.is-setup #scene{transform:translate(48px,206px) scale(.615)}
+.setup-preview-label{position:absolute;left:56px;top:900px;margin:0;display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,241,231,.82);text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+.setup-live-dot{width:12px;height:12px;border-radius:50%;background:#7ee0a6;box-shadow:0 0 0 4px rgba(126,224,166,.22)}
+.setup-panel{position:absolute;right:52px;top:52px;bottom:52px;width:620px;display:flex;flex-direction:column;padding:34px 36px 26px;border-radius:26px;background:rgba(10,12,14,.88);box-shadow:0 26px 90px rgba(0,0,0,.55);color:#f6f1e7}
+.setup-step{margin:0 0 8px;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,241,231,.58)}
+.setup-title{margin:0 0 10px;font-size:42px;line-height:1.08;font-weight:700}
+.setup-sub{margin:0 0 18px;font-size:23px;line-height:1.35;color:rgba(246,241,231,.74)}
+.setup-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;padding:4px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.setup-body::-webkit-scrollbar{display:none}
+.setup-row{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px;border-radius:16px;border:1px solid rgba(246,241,231,.16);background:rgba(246,241,231,.05);font:inherit;font-size:25px;line-height:1.25;text-align:left;color:inherit;cursor:pointer;flex:none}
+.setup-row img{width:104px;height:58px;border-radius:10px;object-fit:cover;flex:none;background:rgba(0,0,0,.35)}
+.setup-row .setup-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.setup-row .setup-name{font-weight:600}
+.setup-row .setup-detail{font-size:20px;color:rgba(246,241,231,.6)}
+.setup-row.is-focus{outline:3px solid #f6f1e7;outline-offset:2px;background:rgba(246,241,231,.14)}
+.setup-row.is-applied{border-color:rgba(126,224,166,.6)}
+.setup-tick{display:flex;flex:none;color:#7ee0a6}
+.setup-tick .ico{width:28px;height:28px;stroke-width:2}
+.setup-status{min-height:26px;margin:14px 0 0;font-size:20px;color:rgba(246,241,231,.66)}
+.setup-status:empty{min-height:26px}
+.setup-hint{margin:6px 0 0;font-size:19px;letter-spacing:.04em;color:rgba(246,241,231,.5)}

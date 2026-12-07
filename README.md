@@ -2,26 +2,31 @@
 
 A quiet, self-owned home screen for Samsung Tizen TVs.
 
-SofaSlate replaces the stock Smart Hub landing experience with one calm screen: a Norwegian photograph or a filmed loop, the time, date and temperature, up to nine app shortcuts, and four controls for apps, video inputs, sound and settings. It is built for the sofa, the remote, and a TV you actually own.
+SofaSlate replaces the stock Smart Hub landing experience with one calm screen: a photograph or a filmed loop, the time, date and temperature, up to nine app shortcuts, and four controls for apps, video inputs, sound and settings. A short setup wizard handles the first run. It is built for the sofa, the remote, and a TV you actually own.
 
 ![SofaSlate home screen in Carousel layout with Netflix selected and controls on the right](docs/images/sofaslate-carousel.png)
 
-> **1.1.4 is verified on exactly one television.**
+![The setup wizard choosing a theme, with the live Home preview on the left](docs/images/sofaslate-setup.png)
+
+> **One television, one firmware.**
 >
 > Samsung 75-inch Q8F, model `GQ75Q8FAAUXZG`, Tizen 10.0, software `T-RSLFDEUC-0100-2103.1`, ARMv7.
 > No other model, panel size, region, firmware branch or Tizen release has been tested. Treat everything else as untested, not as supported.
+>
+> The source here is **1.2.0**. It passed the browser checks but has not been installed on the reference TV yet; the last installed build is 1.1.4.
 
 SofaSlate is a fork of [CleanFrame](https://github.com/nthnclrk/CleanFrame). The installed app deliberately keeps the CleanFrame name and identity (`YxxkPd0OCG.CleanFrame`) so in-place updates continue to work. SofaSlate is the project and repository name.
 
 ## What it does
 
 - **Three Home layouts** - List, Dock and Carousel, with independent Text, Icons or Both presentation for apps and controls.
-- **Twelve Norwegian photo wallpapers** with location captions and pre-rendered glass materials.
+- **A first-run setup wizard**: choose a theme, photo, layout, clock, standby delay and apps, with the real Home screen updating behind each choice. Rerun it from Settings at any time.
+- **22 photographs in eight themes**: Fjords, Nature, City lights, Neon nights, Animals, Cars, Night sky and Minimal, each with a location caption and pre-rendered glass materials.
 - **Eleven filmed, silent loops** - snow, woodland, fire, rain and storm - with poster fallback and explicit retry.
 - **Clock, date and temperature** in one baseline; 24- or 12-hour time and city search via Open-Meteo.
 - **Up to nine Home apps**, discovered from the TV, reorderable with undo.
 - **Home controls** - All apps, Video input picker, Samsung Sound Output and Settings.
-- **Five-minute standby** - after five minutes without input the dock, controls and captions hide; the wallpaper, clock and weather remain. Any remote press wakes the controls without activating an app.
+- **Standby** - after 5, 10, 20 or 30 idle minutes, or never, the dock, controls and captions hide; the wallpaper, clock and weather remain. Any remote press wakes the controls without activating an app.
 - **Home and boot integration** - on the verified Q8F, the physical Home button opens SofaSlate and the app is raised automatically after the TV's first screen.
 
 Everything runs locally. The only network use is the optional weather/geocoding request to Open-Meteo. Runtime JavaScript is ES5-compatible and the interface renders on a 1920 × 1080 stage.
@@ -30,7 +35,7 @@ Everything runs locally. The only network use is the optional weather/geocoding 
 
 | Device | Status | Details |
 | --- | --- | --- |
-| Samsung Q8F 75-inch `GQ75Q8FAAUXZG` | ✅ **Verified** | Tizen 10.0, `T-RSLFDEUC-0100-2103.1`, ARMv7. App 1.1.4. Cold boot straight into SofaSlate after the Samsung boot animation, direct standby wake, Home button, full UI, six dock apps, live loops, inputs and sound confirmed. |
+| Samsung Q8F 75-inch `GQ75Q8FAAUXZG` | ✅ **Verified** | Tizen 10.0, `T-RSLFDEUC-0100-2103.1`, ARMv7. App 1.1.4 installed and confirmed: cold boot straight into SofaSlate after the Samsung boot animation, direct standby wake, Home button, full UI, six dock apps, live loops, inputs and sound. 1.2.0 passes the browser suite and is not installed yet. |
 | Other Q8F sizes / regions | ⚠️ Untested | The app may run, but boot/Home integration is TV- and firmware-specific. No claim. |
 | Samsung The Frame LS03D (upstream reference) | ⚠️ Untested by this fork | The upstream CleanFrame project was verified on this model on Tizen 9. This fork's 1.0 assets and startup behavior have not been tested there. |
 | Other Samsung Tizen TVs | ❌ Not supported | A Tizen web app may install, but Home/boot behavior, app IDs and remote behavior are unverified. |

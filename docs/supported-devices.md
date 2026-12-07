@@ -14,17 +14,17 @@ SofaSlate 1.0.0 has been tested on exactly one television. This page records wha
 | Exact build | `TIZEN-TRUNK2026-RoseL-OSU-2025-HOTFIX-RELEASE_20260917.6`, release, 17 September 2026 |
 | App package | `YxxkPd0OCG` |
 | Application | `YxxkPd0OCG.CleanFrame` |
-| App version | 1.1.4 |
+| App version | 1.1.4 installed on the TV; 1.2.0 source and browser checks only |
 | Verification date | 7 December 2026 |
 
 ### Verified on this TV
 
 - Signed in-place installation over the existing identity, followed by launch from the app list, SDB and the TV UI.
 - Full Home interface at first paint, in the Dock layout, on a 1920 × 1080 surface.
-- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines.
+- Twelve Norwegian photo wallpapers and eleven filmed live loops, including Snowfall in pines. The 1.2.0 source adds ten more photographs in seven themes; those are browser-checked only.
 - Six Home apps: Netflix, Prime Video, WOW, Disney+, YouTube and Spotify.
 - Video input picker and Samsung Sound Output menu.
-- Five-minute idle standby: controls and captions hide; one remote press wakes them.
+- Idle standby: controls and captions hide; one remote press wakes them. The installed 1.1.4 build waits five minutes; 1.2.0 makes the delay a stored choice.
 - Preferences and Home order survive relaunch and reboot.
 - Physical Home button opens SofaSlate.
 - Standby wake opens SofaSlate directly, with no Samsung Home; a brief black transition is visible.

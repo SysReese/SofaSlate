@@ -27,6 +27,8 @@ Brand marks identify services. Their owners retain trademark rights; this projec
 
 The twelve Norwegian photo pages were individually checked on 22 October 2026. Each displayed its credited author and free use under the [Unsplash License](https://unsplash.com/license). The [asset source register](docs/asset-sources.md) links every page. Runtime paths are in `app/assets/wallpapers/SOURCES.json`.
 
+Ten theme photographs were added on 7 December 2026: Nature (two), City lights (two), Neon nights (two), Animals, Cars, Night sky and Minimal. Each page was checked the same day for the credited author, free use under the Unsplash License, and a source image of at least 3000 pixels wide. Previews from the paid Unsplash collections were rejected. Their author, page, download and licence links are in `SOURCES.json` beside the files, and the app shows the location caption and credit path for each.
+
 Photographers retain their rights. Wallpapers, thumbnails, panel backgrounds and material fields derive from the credited photographs and retain their terms. The Unsplash licence permits copying, modification and distribution subject to its restrictions, including on selling unmodified images and building a competing image service.
 
 ## Winter video library

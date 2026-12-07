@@ -17,7 +17,8 @@
     "thumb": "assets/wallpapers/geiranger-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "e94ccbabf0c2e7c07d0f126a5d011de2b6218f94481c9d7f8c476d4bcfbc64b4"
+    "backgroundSha256": "e94ccbabf0c2e7c07d0f126a5d011de2b6218f94481c9d7f8c476d4bcfbc64b4",
+    "theme": "fjord"
   },
   {
     "id": "naeroyfjord",
@@ -37,7 +38,8 @@
     "thumb": "assets/wallpapers/naeroyfjord-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "0bfa211228c4df60d5e391cf2d453b0d3ee54f0e7acbab14f45ffbb6287e6908"
+    "backgroundSha256": "0bfa211228c4df60d5e391cf2d453b0d3ee54f0e7acbab14f45ffbb6287e6908",
+    "theme": "fjord"
   },
   {
     "id": "segla",
@@ -57,7 +59,8 @@
     "thumb": "assets/wallpapers/segla-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "6f9f1ef143b85ca1c016383da6b4c2bfffa64ea2f2d5e9b4bf508292a3d945c4"
+    "backgroundSha256": "6f9f1ef143b85ca1c016383da6b4c2bfffa64ea2f2d5e9b4bf508292a3d945c4",
+    "theme": "fjord"
   },
   {
     "id": "jotunheimen",
@@ -77,7 +80,8 @@
     "thumb": "assets/wallpapers/jotunheimen-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "4d1886028afd51d37b5e510a164d434c85243ff0d0385998dc84cca7514fac23"
+    "backgroundSha256": "4d1886028afd51d37b5e510a164d434c85243ff0d0385998dc84cca7514fac23",
+    "theme": "fjord"
   },
   {
     "id": "besseggen",
@@ -97,7 +101,8 @@
     "thumb": "assets/wallpapers/besseggen-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "161ea3c718e84f756f26758543cfed609b41d4d7ff5fae4668a680d7702cf9a2"
+    "backgroundSha256": "161ea3c718e84f756f26758543cfed609b41d4d7ff5fae4668a680d7702cf9a2",
+    "theme": "fjord"
   },
   {
     "id": "nordstrono",
@@ -117,7 +122,8 @@
     "thumb": "assets/wallpapers/nordstrono-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "0234b3ed073d321d5fb61e61e29af0ccaf65954c7cfbe53026eef82c38597517"
+    "backgroundSha256": "0234b3ed073d321d5fb61e61e29af0ccaf65954c7cfbe53026eef82c38597517",
+    "theme": "fjord"
   },
   {
     "id": "hokoyna",
@@ -137,7 +143,8 @@
     "thumb": "assets/wallpapers/hokoyna-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "a1e71922c03f9604f384873f1483d779a529a409b985598bdfd46a23b36e722d"
+    "backgroundSha256": "a1e71922c03f9604f384873f1483d779a529a409b985598bdfd46a23b36e722d",
+    "theme": "fjord"
   },
   {
     "id": "haukland",
@@ -157,7 +164,8 @@
     "thumb": "assets/wallpapers/haukland-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "b1d7443ed0b41ebca1dddef2fa9b5d029e81f80f47888e59289b29a6a225b281"
+    "backgroundSha256": "b1d7443ed0b41ebca1dddef2fa9b5d029e81f80f47888e59289b29a6a225b281",
+    "theme": "fjord"
   },
   {
     "id": "reine",
@@ -177,7 +185,8 @@
     "thumb": "assets/wallpapers/reine-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "bca0a123bcf9835898fa82048496ec09ae0a73d5629ccda746d2d2d1a4fb7727"
+    "backgroundSha256": "bca0a123bcf9835898fa82048496ec09ae0a73d5629ccda746d2d2d1a4fb7727",
+    "theme": "fjord"
   },
   {
     "id": "lovatnet",
@@ -197,7 +206,8 @@
     "thumb": "assets/wallpapers/lovatnet-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "03a667bd705f0d710b3ba840787d081c75a5b8d2363d9594a3934be4cb96ac46"
+    "backgroundSha256": "03a667bd705f0d710b3ba840787d081c75a5b8d2363d9594a3934be4cb96ac46",
+    "theme": "fjord"
   },
   {
     "id": "voringsfossen",
@@ -217,7 +227,8 @@
     "thumb": "assets/wallpapers/voringsfossen-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "2fab016301298bc18fe21c8d35e333934ac49fce6b192782e98d241dbed8dbf0"
+    "backgroundSha256": "2fab016301298bc18fe21c8d35e333934ac49fce6b192782e98d241dbed8dbf0",
+    "theme": "fjord"
   },
   {
     "id": "sande",
@@ -237,6 +248,217 @@
     "thumb": "assets/wallpapers/sande-thumb.jpg",
     "pos": "50% 50%",
     "tone": "light",
-    "backgroundSha256": "ce5b9bfa051cb69bdf86d138e538d655fff837c61b370fb59519cdde4285e350"
+    "backgroundSha256": "ce5b9bfa051cb69bdf86d138e538d655fff837c61b370fb59519cdde4285e350",
+    "theme": "fjord"
+  },
+  {
+    "id": "mountainlake",
+    "name": "Mountain lake",
+    "location": "Alpine lake",
+    "credit": "Max Bürgi",
+    "source": "https://unsplash.com/photos/jKuQsF67I14",
+    "download": "https://unsplash.com/photos/jKuQsF67I14/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "6357bd40112d689a4acf6a49ab86383b46eb45cab7717fc62f9aad86b65e5efb",
+    "src": "assets/wallpapers/mountainlake.jpg",
+    "thumb": "assets/wallpapers/mountainlake-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "theme": "nature",
+    "backgroundSha256": "74f70d86ce006195e89dd64860e572f0588bfc6f62d7bdb8867ed657f972fff5"
+  },
+  {
+    "id": "mistyforest",
+    "name": "Misty forest",
+    "location": "Misty forest",
+    "credit": "Marcin Kolodziejczak",
+    "source": "https://unsplash.com/photos/yF--zAzHJg8",
+    "download": "https://unsplash.com/photos/yF--zAzHJg8/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2156
+    ],
+    "originalSha256": "602ba9dd7378a62b03eb6f1991457f1e5ebf3a2980256d57dae62d1d7622592a",
+    "src": "assets/wallpapers/mistyforest.jpg",
+    "thumb": "assets/wallpapers/mistyforest-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "nature",
+    "backgroundSha256": "11d4032493222599dd606db1f86aca8e3b4cb296725fdb4a4ff4473034d752e9"
+  },
+  {
+    "id": "skylinenight",
+    "name": "Skyline at night",
+    "location": "City skyline",
+    "credit": "Diane Picchiottino",
+    "source": "https://unsplash.com/photos/EZ_SHxykcgw",
+    "download": "https://unsplash.com/photos/EZ_SHxykcgw/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "9293423180e5972071f829e68c172f9677692a0937f9d456386f4e8ddf4031bb",
+    "src": "assets/wallpapers/skylinenight.jpg",
+    "thumb": "assets/wallpapers/skylinenight-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "city",
+    "backgroundSha256": "d6d8cf99e33380e01078aef0516076034f9a2f0896eb7299f8b10ec38d993a0a"
+  },
+  {
+    "id": "citybridge",
+    "name": "Harbour at night",
+    "location": "Harbour at night",
+    "credit": "Zhen Yao",
+    "source": "https://unsplash.com/photos/WCneKcsTj6U",
+    "download": "https://unsplash.com/photos/WCneKcsTj6U/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "9eea3adf84ec775b4cc06b8e299a6d783911a5f0e04ef81a5ba15cdd3a661dc0",
+    "src": "assets/wallpapers/citybridge.jpg",
+    "thumb": "assets/wallpapers/citybridge-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "city",
+    "backgroundSha256": "529f5a53ff079844bfa43fcb36d7bf731b63392d28f39679838966f556da3e8a"
+  },
+  {
+    "id": "neonlanes",
+    "name": "Neon lanes",
+    "location": "Neon lanes",
+    "credit": "masahiro miyagi",
+    "source": "https://unsplash.com/photos/mGs7oMPLB-c",
+    "download": "https://unsplash.com/photos/mGs7oMPLB-c/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2547
+    ],
+    "originalSha256": "60e831b82c94124875fc2c98e22e5710ab50dce9fa54223a4e198fcf96e8b30c",
+    "src": "assets/wallpapers/neonlanes.jpg",
+    "thumb": "assets/wallpapers/neonlanes-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "neon",
+    "backgroundSha256": "4b8953392d425cb9faea584bcd789e13e3075ffcfbdada5f7e166acb985ec8d4"
+  },
+  {
+    "id": "neonalley",
+    "name": "Neon alley",
+    "location": "Neon alley",
+    "credit": "Mateo Krossler",
+    "source": "https://unsplash.com/photos/2GwazRi8fJY",
+    "download": "https://unsplash.com/photos/2GwazRi8fJY/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "b04ae82589a7c038bd6e937c2db909ddbac3c5430d8e2431b6c9b5b99f95f959",
+    "src": "assets/wallpapers/neonalley.jpg",
+    "thumb": "assets/wallpapers/neonalley-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "neon",
+    "backgroundSha256": "a394e7c673e430a19bd9ba5b7ad0e4353408576b4d90284bc3c16a8597b9d74b"
+  },
+  {
+    "id": "snowfox",
+    "name": "Snow fox",
+    "location": "Snow fox",
+    "credit": "Jeremy Hynes",
+    "source": "https://unsplash.com/photos/gfqkrJb7Vro",
+    "download": "https://unsplash.com/photos/gfqkrJb7Vro/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2561
+    ],
+    "originalSha256": "a396fe1247658f9fd6c0aab8a447ee431fe7992b73e30936b84e6427a396c13a",
+    "src": "assets/wallpapers/snowfox.jpg",
+    "thumb": "assets/wallpapers/snowfox-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "theme": "animals",
+    "backgroundSha256": "213fa1f3cd733f2c2a46ac933eeeeff52aa7f8c26a8bebea471d627889914626"
+  },
+  {
+    "id": "redroadster",
+    "name": "Red roadster",
+    "location": "Red roadster",
+    "credit": "Chris Henry",
+    "source": "https://unsplash.com/photos/rfHf7wO3hFU",
+    "download": "https://unsplash.com/photos/rfHf7wO3hFU/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2613
+    ],
+    "originalSha256": "71d7dfbbf5c4f09bcfce89e9a0c0e253ee2a159d876e6274223a8a7f5a03dec1",
+    "src": "assets/wallpapers/redroadster.jpg",
+    "thumb": "assets/wallpapers/redroadster-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "theme": "cars",
+    "backgroundSha256": "f85ff7874eb37ef2bba3c6efa940711cb94d3d06fcbab709a277169d7b41b04c"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "location": "Aurora borealis",
+    "credit": "Niklas Jonasson",
+    "source": "https://unsplash.com/photos/ZPbfvIN4NXs",
+    "download": "https://unsplash.com/photos/ZPbfvIN4NXs/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "1e350d488be89c11c304889283a0c9931c0ceaa9d75251c0c158478c805d68b3",
+    "src": "assets/wallpapers/aurora.jpg",
+    "thumb": "assets/wallpapers/aurora-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "dark",
+    "theme": "sky",
+    "backgroundSha256": "4c4cf968691b0a4c5aeb87abb144a20bb4e9c8a7c40e63a22d1641f859da9956"
+  },
+  {
+    "id": "dunes",
+    "name": "Dunes",
+    "location": "Sand dunes",
+    "credit": "Wolfgang Hasselmann",
+    "source": "https://unsplash.com/photos/pVr6wvUneMk",
+    "download": "https://unsplash.com/photos/pVr6wvUneMk/download?force=true&w=3840",
+    "license": "https://unsplash.com/license",
+    "verified": "2026-12-07",
+    "originalSize": [
+      3840,
+      2560
+    ],
+    "originalSha256": "752c369030103f6c1d67ea0ad9d0f1965d43f9e25bf03a853bb1d4a3250441a0",
+    "src": "assets/wallpapers/dunes.jpg",
+    "thumb": "assets/wallpapers/dunes-thumb.jpg",
+    "pos": "50% 50%",
+    "tone": "light",
+    "theme": "minimal",
+    "backgroundSha256": "720a24e1e7982db601e6d988ba17410115f59547ed71c4e81f6797c5be9f2656"
   }
 ]

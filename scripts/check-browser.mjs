@@ -146,6 +146,7 @@ const call = (method, ...args) => current.evaluate(([m, a]) => ShoreQA[m](...a),
 const ready = () => current.waitForFunction(() => window.ShoreQA && typeof ShoreQA.ready === 'function' && ShoreQA.ready(), null, { timeout: 15000 });
 const nav = (...keys) => call('nav', keys);
 async function act(action) { const result = await call('activate', action); if (result === null || result === false) throw Error('Action unavailable: ' + action); return result; }
+async function skipSetup() { for (let i = 0; i < 7; i++) await act('setup.next'); await act('setup.finish'); await ready(); }
 async function scene(name) { await call('scene', name); await current.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
 async function look(patch) { await call('look', patch); await ready(); }
 async function group(name) {
@@ -284,7 +285,7 @@ try {
     for (const width of [1920, 1280]) {
       await current.setViewportSize({ width, height: width * 9 / 16 }); await scene('settings');
       await current.waitForFunction(w => Math.abs(document.getElementById('stage').getBoundingClientRect().width - w) < 1, width);
-      check('Nine Settings rows fit ' + width, await current.locator('.settings-group').evaluateAll(els => els.length === 9 && els.every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight - 55 * innerWidth / 1920 && e.scrollWidth <= e.clientWidth + 1; })));
+      check('Ten Settings rows fit ' + width, await current.locator('.settings-group').evaluateAll(els => els.length === 10 && els.every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight - 55 * innerWidth / 1920 && e.scrollWidth <= e.clientWidth + 1; })));
       await current.screenshot({ path: out + 'live-overview-' + width + '.jpg', quality: 90 });
     }
     await look({ live: 'pines' }); await look({ bg: 'dark' });
@@ -402,6 +403,7 @@ try {
       id: 'RegionApp' + i + '.Streaming', name, show: true, iconPath: ''
     }));
     await page({ seed: undefined, catalog: regional });
+    await skipSetup();
     check('Fresh Home has the five requested apps in order', same((await state()).dock, brands));
     for (let i = 0; i < brands.length; i++) {
       await act('home.app.' + brands[i]);
@@ -412,6 +414,7 @@ try {
     await library();
     check('WOW appears once in installed apps', (await current.locator('[data-action="apps.open.wow"]').count()) === 1);
     await scene('home'); await current.reload(); await ready();
+    await current.waitForFunction(() => ShoreQA.state().catalog.loaded);
     check('Five-app order survives reload', same((await state()).dock, brands));
     await current.evaluate(() => { __tv.catalog = __tv.catalog.filter(a => a.name !== 'WOW'); });
     await act('home.app.wow');
@@ -419,10 +422,12 @@ try {
     check('Missing WOW gives an actionable error without a launch', /not installed/.test(await current.locator('#stage').innerText()) && (await current.evaluate(() => __tv.calls.length)) === 0);
     await closePage();
     await page({ seed: undefined, catalog: regional.concat([{ id: 'OtherWOW01.Streaming', name: 'WOW', show: true }]) });
+    await skipSetup();
     await act('home.app.wow'); await current.waitForFunction(() => ShoreQA.where().view === 'message');
     check('Ambiguous WOW never guesses a launch ID', /More than one/.test(await current.locator('#stage').innerText()) && (await current.evaluate(() => __tv.calls.length)) === 0);
     await closePage();
     await page({ seed: undefined, catalog: regional });
+    await skipSetup();
     await current.evaluate(() => { __tv.holdCatalog = true; });
     await act('home.app.wow'); await current.waitForFunction(() => ShoreQA.where().view === 'message', null, { timeout: 12000 });
     await current.evaluate(() => { __tv.pending.forEach(p => p.ok(__tv.catalog)); });
@@ -1214,7 +1219,9 @@ try {
     await page({ seed: before });
     check('An old wallpaper migrates to the Norwegian collection without changing other preferences',
       (await state()).wallpaper === walls[0].id && same((await state()).dock, before.dock) && (await state()).clockFormat === '24' && (await state()).weatherLocation.name === 'Berlin');
-    check('Every photo has a source and Norwegian place label', walls.length === 12 && walls.every(w => w.location.endsWith('Norway') && w.source.startsWith('https://unsplash.com/photos/')));
+    check('Every photo has a source and a place label', walls.length === 22 && walls.every(w => !!w.location && w.source.startsWith('https://unsplash.com/photos/')));
+    check('Every Norwegian photo keeps its place label', walls.filter(w => w.theme === 'fjord').length === 12 && walls.filter(w => w.theme === 'fjord').every(w => w.location.endsWith('Norway')));
+    check('Every photo belongs to a theme the wizard offers', walls.every(w => ['fjord', 'nature', 'city', 'neon', 'animals', 'cars', 'sky', 'minimal'].indexOf(w.theme) >= 0));
     check('Home labels the displayed photograph', await current.locator('#locationCaption').textContent() === walls[0].location);
     await wallpaper(); await nav('down'); await wallpaperSettled(walls[1].id);
     check('The location caption follows an uncommitted preview', await current.locator('#locationCaption').textContent() === walls[1].location && (await stored()).wallpaper === walls[0].id);
@@ -1347,6 +1354,83 @@ try {
     await nav('back'); await library();
     check('Browser All Apps has no installed fixtures', /TV/.test(await current.locator('#stage').innerText()) && !(await current.locator('[data-action^="apps.open."]').count()));
   });
+  await run('First-run setup wizard', async () => {
+    await page({ seed: undefined });
+    let s = await state();
+    check('A fresh install opens the setup wizard', s.view === 'setup' && s.setup.first === true && s.setup.step === 0, s.setup);
+    check('The live Home is already painted behind the wizard', !!s.shown && s.shown.bg === 'photo');
+    check('Welcome offers a single start step', s.setup.options.length === 1 && s.setup.options[0] === 'setup.next');
+
+    await act('setup.next');
+    s = await state();
+    check('Theme step lists every theme and a way forward', s.setup.step === 1 && s.setup.options.filter(o => o.indexOf('setup.theme.') === 0).length === 8 && s.setup.options.indexOf('setup.next') > 0, s.setup.options);
+
+    await act('setup.theme.cars');
+    await current.waitForFunction(() => { const s = ShoreQA.state(); return s.shown && s.shown.wall === 'redroadster' && s.committed.wall === 'redroadster'; });
+    s = await state();
+    check('Choosing a theme previews its first photo', s.committed.wall === 'redroadster' && s.setup.theme === 'cars', s.committed.wall);
+    check('The preview follows the chosen theme', s.shown.wall === 'redroadster');
+
+    await act('setup.next');
+    s = await state();
+    check('Photo step shows only the chosen theme', s.setup.options.indexOf('setup.photo.redroadster') === 0 && s.setup.options.filter(o => o.indexOf('setup.photo.') === 0).length === 1, s.setup.options);
+
+    await act('setup.next');
+    await act('setup.layout.list');
+    await ready();
+    s = await state();
+    check('Layout choice previews in place', s.committed.layout === 'list' && !!s.shown && s.shown.wall === 'redroadster');
+
+    await act('setup.next');
+    await act('setup.clock.12');
+    s = await state();
+    check('Clock format changes the live preview', s.committed.clockFormat === '12');
+    check('Clock step can open the city picker', s.setup.options.indexOf('setup.city') >= 0);
+
+    await act('setup.next');
+    await act('setup.standby.off');
+    s = await state();
+    check('Standby can be turned off', s.committed.standby === 'off' && s.standby.delayMs === 0);
+
+    await act('setup.next');
+    await current.waitForFunction(() => ShoreQA.state().catalog.loaded);
+    s = await state();
+    const before = s.committed.home.slice();
+    const spare = s.setup.options.filter(o => o.indexOf('setup.app.') === 0).map(o => o.slice(10)).filter(id => before.indexOf(id) < 0)[0];
+    check('App step lists installed apps that are not on Home', !!spare, s.setup.options.slice(0, 6));
+    await act('setup.app.' + spare);
+    s = await state();
+    check('Toggling an app updates the Home preview at once', s.committed.home.indexOf(spare) >= 0 && s.committed.home.length === before.length + 1);
+
+    await act('setup.next');
+    s = await state();
+    check('Final step offers save or leave', s.setup.step === 7 && s.setup.options.indexOf('setup.finish') >= 0 && s.setup.options.indexOf('setup.cancel') >= 0);
+
+    await act('setup.finish');
+    await ready();
+    s = await state();
+    check('Finishing returns to Home and writes once', s.view === 'home' && s.writes === 1, { view: s.view, writes: s.writes });
+    check('Finished setup is stored', s.committed.layout === 'list' && s.committed.standby === 'off' && s.committed.clockFormat === '12' && s.committed.home.indexOf(spare) >= 0);
+
+    await current.reload(); await ready();
+    s = await state();
+    check('A saved install skips the wizard', s.view === 'home' && s.setup === null);
+    check('Stored choices survive a reload', s.committed.layout === 'list' && s.committed.wall === 'redroadster' && s.committed.standby === 'off');
+
+    await scene('settings');
+    await act('settings.group.setup');
+    s = await state();
+    check('Settings can rerun the wizard', s.view === 'setup' && s.setup.first === false && s.setup.theme === 'cars');
+    const writes = s.writes;
+    await act('setup.next'); await act('setup.next'); await act('setup.next');
+    await act('setup.layout.carousel');
+    await ready();
+    check('Rerun previews without saving', (await state()).committed.layout === 'carousel' && (await state()).writes === writes);
+    await nav('back', 'back', 'back', 'back');
+    s = await state();
+    check('Leaving the wizard restores the saved setup', s.view === 'settings' && s.committed.layout === 'list' && s.writes === writes);
+  });
+
   section = 'Run integrity';
   report.sourceAfter = hashes();
   check('No unexpected browser/resource failures', report.pageErrors.length === 0, report.pageErrors);

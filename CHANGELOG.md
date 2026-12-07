@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 - 7 December 2026
+
+Setup wizard and themes. Source and browser checks only; this build has not been
+installed on the reference TV yet.
+
+- First-run setup wizard: theme, photo, layout, clock, standby and apps, with the
+  real Home screen live behind the choices.
+- Ten new photographs across seven new themes: Nature, City lights, Neon nights,
+  Animals, Cars, Night sky and Minimal. The twelve Norwegian photos become the
+  Fjords theme.
+- Standby is now a stored choice: off, 5, 10, 20 or 30 minutes. It stays editable
+  in Settings, and the wizard sets it too.
+- Settings gains a Setup wizard entry. Changes in a re-run preview in place and
+  are dropped if you leave without saving.
+- Settings overview tightened to fit ten rows at 1080p.
+
 ## 1.1.4 - Tizen 10 root-app test
 
 - Add a one-time self-raise at startup: when the app is started hidden, it
